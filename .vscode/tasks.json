@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start CampusPulse",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "custom",
+				"pattern": {
+					"regexp": "^(.*)$",
+					"message": 1
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": ".*",
+					"endsPattern": "ORA EduWatch server running at http://127\\.0\\.0\\.1:3000"
+				}
+			},
+			"runOptions": {
+				"instanceLimit": 1,
+				"instancePolicy": "silent"
+			},
+			"group": "build"
+		},
+		{
+			"label": "campuspulse: npm install",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"install"
+			],
+			"problemMatcher": [],
+			"runOptions": {
+				"instanceLimit": 1,
+				"instancePolicy": "silent"
+			}
+		}
+	]
+}
