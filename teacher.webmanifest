@@ -1,0 +1,19 @@
+{
+  "id": "ora-eduwatch-teacher",
+  "name": "ORA EduWatch Teacher",
+  "short_name": "EduWatch Teacher",
+  "description": "Teacher schedule, attendance, classroom, assessment, and school activity dashboard.",
+  "start_url": "./teacher.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#176b5b",
+  "icons": [
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

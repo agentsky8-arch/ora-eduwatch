@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163b35">
+  <title>Student Application | ORA EduWatch</title>
+  <style>
+    :root{font-family:"Segoe UI",Arial,sans-serif;color:#1d2d29;background:#edf2ed;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#edf2ed 0%,#f7f6ef 52%,#e5eee9 100%)}header{background:#163b35;color:#fff;padding:16px max(20px,calc((100vw - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:750}header img{width:36px;height:36px}header span{font-size:13px;color:#cce0d4}main{width:min(100% - 32px,760px);margin:36px auto}.form-shell{background:#fff;border:1px solid #d7e2da;border-radius:8px;box-shadow:0 12px 36px #183b3512;overflow:hidden}.form-head{padding:26px 30px 22px;border-bottom:1px solid #e1e9e3}.eyebrow{margin:0 0 8px;color:#176c54;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px}h1{margin:0;font-size:26px;line-height:1.2;color:#163b35}.intro{margin:9px 0 0;color:#5c6e65;font-size:14px;line-height:1.55}.form-body{padding:24px 30px 28px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field.full{grid-column:1/-1}label{display:block;margin:0 0 6px;font-size:12px;font-weight:750;color:#34483f}input,select,textarea{width:100%;min-height:44px;border:1px solid #c8d5cc;border-radius:5px;padding:10px 11px;font:inherit;color:#1d2d29;background:#fff}textarea{min-height:95px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #b9ddc7;border-color:#176c54}.required{color:#ad4238}.actions{display:flex;justify-content:flex-end;margin-top:20px}button{border:0;border-radius:5px;padding:12px 18px;background:#176c54;color:#fff;font:inherit;font-size:14px;font-weight:750;cursor:pointer}button:hover{background:#105741}button:disabled{opacity:.55;cursor:not-allowed}.status{margin:14px 0 0;font-size:13px;line-height:1.5;color:#9c392e}.status.success{color:#176c54}.privacy{margin:18px 30px 22px;padding:12px 14px;background:#fff5df;border-left:3px solid #c18731;color:#76551c;font-size:12px;line-height:1.5}.success-panel{padding:28px 30px}.success-panel h2{margin:0;color:#176c54;font-size:21px}.success-panel p{line-height:1.55;color:#5c6e65}.reference{display:inline-block;padding:9px 12px;background:#eef5ef;border-radius:4px;color:#163b35;font:700 14px ui-monospace,monospace}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}@media(max-width:560px){header{padding:14px 16px}main{width:calc(100% - 20px);margin:18px auto}.form-head,.form-body,.success-panel{padding:20px 18px}.fields{grid-template-columns:1fr;gap:13px}.field.full{grid-column:auto}.privacy{margin:14px 18px 18px}h1{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header><a href="88.html"><img src="icons/app-icon.svg" alt=""><span>ORA EduWatch</span></a><span>Student admissions</span></header>
+  <main>
+    <section class="form-shell" aria-labelledby="pageTitle">
+      <div class="form-head"><p class="eyebrow">Admissions portal</p><h1 id="pageTitle">Student application</h1><p class="intro">Complete the form below to apply for a place. The school will review your application and contact the parent or guardian.</p></div>
+      <form id="applicationForm" novalidate>
+        <div class="form-body">
+          <div class="fields">
+            <div class="field"><label for="studentName">Student full name <span class="required">*</span></label><input id="studentName" name="studentName" required maxlength="100" autocomplete="name"></div>
+            <div class="field"><label for="guardianName">Parent or guardian <span class="required">*</span></label><input id="guardianName" name="guardianName" required maxlength="100" autocomplete="name"></div>
+            <div class="field"><label for="phone">Parent or guardian phone <span class="required">*</span></label><input id="phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="e.g. +266 5... "></div>
+            <div class="field"><label for="classId">Requested class <span class="required">*</span></label><select id="classId" name="classId" required disabled><option value="">Loading classes...</option></select></div>
+            <div class="field"><label for="grade7Results">Grade 7 results</label><input id="grade7Results" name="grade7Results" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"><small>Optional. PDF, PNG, or JPEG; maximum 5 MB.</small></div>
+            <div class="field"><label for="studentId">Student ID document</label><input id="studentId" name="studentId" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"><small>Optional. PDF, PNG, or JPEG; maximum 5 MB.</small></div>
+            <div class="field full"><label for="notes">Additional information</label><textarea id="notes" name="notes" maxlength="500" placeholder="Optional details for the admissions team"></textarea></div>
+            <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          </div>
+          <div class="actions"><button id="submitApplication" type="submit" disabled>Submit application</button></div>
+          <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <section id="successPanel" class="success-panel" hidden aria-live="polite"><h2>Application received</h2><p>Your application has been sent to the school for review. Keep this reference number for your records.</p><div id="applicationReference" class="reference"></div><div class="actions"><button id="anotherApplication" type="button">Submit another application</button></div></section>
+      <p class="privacy">Demo portal: do not submit real student or guardian information. Public deployment requires HTTPS, access controls for school records, and appropriate privacy protections.</p>
+    </section>
+  </main>
+  <script>
+    const form=document.querySelector('#applicationForm');
+    const classSelect=document.querySelector('#classId');
+    const submitButton=document.querySelector('#submitApplication');
+    const formStatus=document.querySelector('#formStatus');
+    const readUpload=async input=>{
+      const file=input.files[0];
+      if(!file)return null;
+      if(file.size>5*1024*1024)throw new Error(`${input.labels[0].textContent.trim()} must be 5 MB or smaller.`);
+      if(!['application/pdf','image/png','image/jpeg'].includes(file.type))throw new Error('Uploads must be PDF, PNG, or JPEG files.');
+      return {name:file.name,type:file.type,data:await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file);})};
+    };
+    const loadClasses=async()=>{
+      try{
+        const response=await fetch('/api/application-options',{cache:'no-store'});
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||'Class options are unavailable.');
+        const grades=new Map();
+        for(const item of data.classes){
+          const match=String(item.name||'').match(/^Grade\s*(8|9|10|11)(?:\s*[A-Z])?$/i);
+          if(match&&!grades.has(match[1]))grades.set(match[1],{id:item.id,name:`Grade ${match[1]}`});
+        }
+        const classes=[...grades.values()].sort((left,right)=>Number(left.name.slice(6))-Number(right.name.slice(6)));
+        classSelect.innerHTML='<option value="">Select a class</option>'+classes.map(item=>`<option value="${item.id}">${String(item.name).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}</option>`).join('');
+        classSelect.disabled=classes.length===0;
+        submitButton.disabled=classes.length===0;
+        if(!classes.length)formStatus.textContent='Applications are temporarily unavailable because there are no classes to select.';
+      }catch(error){
+        classSelect.innerHTML='<option value="">Classes could not be loaded</option>';
+        formStatus.textContent=error.message;
+      }
+    };
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      formStatus.textContent='';
+      if(!form.reportValidity())return;
+      submitButton.disabled=true;
+      submitButton.textContent='Submitting...';
+      try{
+        const [grade7Results,studentId]=await Promise.all([readUpload(form.grade7Results),readUpload(form.studentId)]);
+        const response=await fetch('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({studentName:form.studentName.value.trim(),guardianName:form.guardianName.value.trim(),phone:form.phone.value.trim(),classId:Number(form.classId.value),requestedGrade:classSelect.selectedOptions[0].textContent,notes:form.notes.value.trim(),grade7Results,studentId,website:form.website.value})});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||'The application could not be submitted.');
+        document.querySelector('#applicationReference').textContent=result.reference||'Submitted';
+        form.hidden=true;
+        document.querySelector('#successPanel').hidden=false;
+      }catch(error){
+        formStatus.textContent=error.message;
+        submitButton.disabled=false;
+        submitButton.textContent='Submit application';
+      }
+    });
+    document.querySelector('#anotherApplication').addEventListener('click',()=>{
+      form.reset();
+      form.hidden=false;
+      document.querySelector('#successPanel').hidden=true;
+      formStatus.textContent='';
+      submitButton.disabled=false;
+      submitButton.textContent='Submit application';
+    });
+    loadClasses();
+  </script>
+</body>
+</html>

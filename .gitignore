@@ -1,0 +1,4 @@
+node_modules/
+.local-data/
+school-state.json
+npm-debug.log*

@@ -1,0 +1,19 @@
+{
+  "name": "school-monitoring-app",
+  "version": "1.0.0",
+  "description": "A lightweight dashboard for tracking attendance, student performance, alerts, and daily schedules in a school environment.",
+  "main": "script.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:lan": "node server.js --lan",
+    "setup": "npm install",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

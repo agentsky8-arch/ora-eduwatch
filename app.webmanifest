@@ -1,0 +1,19 @@
+{
+  "id": ".",
+  "name": "ORA EduWatch School Monitoring",
+  "short_name": "ORA EduWatch",
+  "description": "School dashboard for attendance, students, personnel, fees, performance, labs, sports, and events.",
+  "start_url": "./88.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7ff",
+  "theme_color": "#101a37",
+  "icons": [
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
