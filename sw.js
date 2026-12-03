@@ -1,7 +1,7 @@
-const CACHE_NAME = 'ora-eduwatch-app-v14';
+const CACHE_NAME = 'ora-eduwatch-app-v15';
 const APP_FILES = [
   './',
-  './88.html',
+  './Ora%20EduWatch.html',
   './teacher.html',
   './apply.html',
   './index.html',

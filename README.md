@@ -28,10 +28,14 @@ The sign-in and account screens are for local demonstration only; they do not pr
 
 For development, you can open `index.html` directly, but app installation and offline support require localhost or HTTPS.
 
+## GitHub Pages preview
+
+The public preview is published from the `main` branch root at <https://agentsky8-arch.github.io/ora-eduwatch/>. GitHub Pages serves static files only and does not run `server.js`; API-backed class loading, shared data sync, and application submissions are unavailable there. Run the app with `npm start` for the local server-backed demo.
+
 ## App files
 
 - `index.html` — launch redirect to the dashboard
-- `88.html` — ORA EduWatch dashboard and application logic
+- `Ora EduWatch.html` — ORA EduWatch dashboard and application logic
 - `teacher.html` — teacher attendance page
 - `app.webmanifest` — installable app metadata
 - `sw.js` — offline app shell cache
